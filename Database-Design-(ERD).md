@@ -9,9 +9,9 @@ erDiagram
 
     TAX_RATE {
         varchar(10) ind_code PK "업종코드"
-        year target_year PK "귀속연도"
-        decimal vat_rate "업종별 부가가치율"
-        decimal exp_rate "단순경비율"
+        year target_period PK "귀속연도"
+        decimal vat_rate "업종별 부가가치율(%)"
+        decimal exp_rate "단순경비율(%)"
     }
 
     USER {
@@ -21,7 +21,7 @@ erDiagram
         date open_date "개업일자"
         varchar(100) biz_name "상호"
         varchar(10) ind_code FK "주업종코드"
-        enum status "상태(CONTINUED/CLOSED)"
+        enum status "계속/폐업"
         datetime created_at 
         datetime updated_at 
     }
@@ -38,7 +38,7 @@ erDiagram
     DATA {
         bigint data_id PK 
         varchar(12) tax_id FK "사업자등록번호"
-        enum data_type "매출/매입 구분"
+        enum data_type "매출/매입"
         enum data_method "증빙종류"
         boolean is_e "전자여부"
         boolean is_mod "유저수정여부"
@@ -54,10 +54,10 @@ erDiagram
     REPORT {
         bigint report_id PK 
         varchar(12) tax_id FK "사업자등록번호"
-        enum report_type "리포트 타입"
-        varchar(7) target_month "대상 월(YYYY-MM)"
+        enum report_type "해당월/누적"
+        varchar(7) target_period "과세기간"
         decimal tax_result "예상세액"
-        json tax_calc "계산 근거(JSON)"
+        json tax_calc "계산 근거"
         datetime updated_at 
     }
 ```
